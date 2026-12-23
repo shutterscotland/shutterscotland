@@ -1,0 +1,151 @@
+---
+// src/components/FieldGuides.astro
+// Replace the href URLs below with your live Payhip product links
+const guides = [
+  {
+    tag: "CAMERA EDITION",
+    title: "Old Town Unlocked",
+    subtitle: "Mirrorless, DSLR & Compact",
+    price: "£7.99",
+    badge: null,
+    description:
+      "6 secret Old Town closes, exact vantage points, lens compression & metering setups, dark lore, and interactive Google Maps links.",
+    features: [
+      "21-page digital PDF (mobile optimised)",
+      "Live Google My Maps walking route",
+      "Ink & Basalt + Blue Hour edit recipes",
+    ],
+    cta: "Get Camera Edition",
+    href: "https://payhip.com/b/UGAiE",
+    featured: false,
+  },
+  {
+    tag: "SMARTPHONE EDITION",
+    title: "Old Town Unlocked",
+    subtitle: "iPhone & Android",
+    price: "£7.99",
+    badge: null,
+    description:
+      "Built for shooting Edinburgh without bulky gear. Native AE/AF Lock hacks, optical lens steps, Night Mode rules, and live map pins.",
+    features: [
+      "21-page digital PDF (shot on mobile)",
+      "Live Google My Maps walking route",
+      "Lightroom Mobile / Photomator / Snapseed tips",
+    ],
+    cta: "Get Smartphone Edition",
+    href: "https://payhip.com/b/9KPWw",
+    featured: false,
+  },
+  {
+    tag: "COMPLETE BUNDLE",
+    title: "Both Editions",
+    subtitle: "Camera + Smartphone",
+    price: "£10.99",
+    originalPrice: "£15.98",
+    badge: "BEST VALUE · SAVE £4.99",
+    description:
+      "Get the full toolkit. Whether you're carrying a full rig or pulling a phone out between rain showers, you're covered on the cobbles.",
+    features: [
+      "Both 21-page PDFs (save over 30%)",
+      "Master route + 1-tap stop map links",
+      "Instant download to your phone",
+    ],
+    cta: "Get Complete Bundle",
+    href: "https://payhip.com/b/2wCOK",
+    featured: true,
+  },
+];
+---
+
+<section id="field-guides" class="bg-[#0A0A0A] text-[#FAFAFA] py-20 px-6 border-t border-white/10">
+  <div class="max-w-6xl mx-auto">
+    <!-- Section Header -->
+    <div class="mb-14">
+      <p class="font-mono text-xs tracking-[0.2em] uppercase text-[#FF4500] mb-3">
+        // Digital Field Guides
+      </p>
+      <h2 class="text-4xl md:text-5xl font-black uppercase tracking-tight leading-none mb-4">
+        Old Town Unlocked
+      </h2>
+      <p class="font-mono text-sm md:text-base text-neutral-400 max-w-2xl">
+        Six hidden Edinburgh closes. Exact vantage points, lighting cues, and a live Google Map — ready on your phone whenever you walk the cobbles.
+      </p>
+    </div>
+
+    <!-- 3-Column Card Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+      {guides.map((guide) => (
+        <div
+          class:list={[
+            "relative flex flex-col justify-between p-8 bg-[#111111] border transition-colors",
+            guide.featured
+              ? "border-[#FF4500] ring-1 ring-[#FF4500]/40"
+              : "border-white/15 hover:border-white/40",
+          ]}
+        >
+          {guide.badge && (
+            <div class="absolute -top-3 left-6 bg-[#FF4500] text-[#0A0A0A] font-mono text-[11px] font-bold tracking-wider uppercase px-3 py-1">
+              {guide.badge}
+            </div>
+          )}
+
+          <div>
+            <p class="font-mono text-xs tracking-widest uppercase text-[#FF4500] mb-2">
+              {guide.tag}
+            </p>
+            <h3 class="text-2xl font-black uppercase tracking-tight">
+              {guide.title}
+            </h3>
+            <p class="font-mono text-xs text-neutral-400 mb-6">
+              {guide.subtitle}
+            </p>
+
+            <!-- Price -->
+            <div class="flex items-baseline gap-3 mb-6 pb-6 border-b border-white/10">
+              <span class="font-mono text-4xl font-bold text-[#FAFAFA]">
+                {guide.price}
+              </span>
+              {guide.originalPrice && (
+                <span class="font-mono text-sm text-neutral-500 line-through">
+                  {guide.originalPrice}
+                </span>
+              )}
+            </div>
+
+            <p class="font-mono text-sm text-neutral-300 leading-relaxed mb-6">
+              {guide.description}
+            </p>
+
+            <ul class="space-y-2.5 mb-8">
+              {guide.features.map((item) => (
+                <li class="font-mono text-xs text-neutral-300 flex items-start gap-2.5">
+                  <span class="text-[#FF4500] font-bold leading-none mt-0.5">→</span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <a
+            href={guide.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            class:list={[
+              "block w-full text-center font-mono text-sm font-bold uppercase tracking-wider py-3.5 px-4 transition-colors",
+              guide.featured
+                ? "bg-[#FF4500] text-[#0A0A0A] hover:bg-[#FAFAFA]"
+                : "bg-[#FAFAFA] text-[#0A0A0A] hover:bg-[#FF4500]",
+            ]}
+          >
+            {guide.cta}
+          </a>
+        </div>
+      ))}
+    </div>
+
+    <!-- Trust Nudge -->
+    <p class="font-mono text-xs text-neutral-500 text-center mt-10">
+      Instant PDF download via Payhip · Optimised for mobile reading on the street
+    </p>
+  </div>
+</section>
